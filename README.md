@@ -1,159 +1,342 @@
-# MindCare AI - Production Upgrade
+# 🧠 MindCare AI
 
-This project now contains a startup-style full-stack architecture:
+> AI-powered Mental Health Support Platform built with React, Node.js, MongoDB, and Groq AI.
 
-- Frontend: React + Vite + Tailwind + Framer Motion + Recharts
-- Backend: Node.js + Express + MongoDB + JWT + Zod + Rate Limiting
-- AI: Groq streaming responses + sentiment analysis + conversation memory summary
+MindCare AI is a full-stack mental wellness platform designed to provide users with a safe and supportive environment for emotional check-ins, AI-guided conversations, mood tracking, and personalized wellness insights.
 
-## Folder Structure
+---
+
+## 🚀 Features
+
+### 🤖 AI Mental Health Assistant
+- Context-aware conversational AI
+- Streaming responses using Server-Sent Events (SSE)
+- Sentiment analysis for emotional understanding
+- Conversation memory and contextual summaries
+- Safe fallback responses when AI service is unavailable
+
+### 📊 Mood Tracking & Analytics
+- Daily mood check-ins
+- Intensity-based emotional tracking
+- Mood trend visualization
+- Historical mood insights
+- Wellness progress monitoring
+
+### 🔐 Authentication & Security
+- JWT-based authentication
+- Secure password hashing with bcrypt
+- Protected API routes
+- Input validation using Zod
+- Rate limiting and abuse prevention
+
+### 💬 Conversation Management
+- Create, rename, and delete conversations
+- Persistent chat history
+- Timestamped messages
+- Typing indicators
+- Real-time streaming responses
+
+### 📈 User Dashboard
+- Personal wellness overview
+- Recent conversation insights
+- Mood statistics
+- Reminder management
+
+### 🎨 Modern User Experience
+- Responsive design
+- Dark mode support
+- Smooth animations with Framer Motion
+- Mobile-friendly interface
+- SaaS-inspired UI design
+
+---
+
+# 🏗️ System Architecture
+
+```text
+Client (React + Vite)
+        │
+        ▼
+Node.js + Express API
+        │
+ ┌──────┼────────┐
+ ▼      ▼        ▼
+MongoDB Groq AI  Sentiment Engine
+```
+
+---
+
+# 📂 Project Structure
 
 ```text
 Day_02/
-  apps/
-    api/
-      .env.example
-      package.json
-      src/
-        config/
-        middleware/
-        models/
-        routes/
-        services/
-        utils/
-        index.js
-    web/
-      .env.example
-      package.json
-      tailwind.config.js
-      postcss.config.js
-      vite.config.js
-      src/
-        components/
-        context/
-        lib/
-        pages/
-        App.jsx
-        main.jsx
-        styles.css
-  README.md
+│
+├── apps/
+│   ├── api/
+│   │   ├── src/
+│   │   │   ├── config/
+│   │   │   ├── middleware/
+│   │   │   ├── models/
+│   │   │   ├── routes/
+│   │   │   ├── services/
+│   │   │   ├── utils/
+│   │   │   └── index.js
+│   │   └── package.json
+│   │
+│   └── web/
+│       ├── src/
+│       │   ├── components/
+│       │   ├── context/
+│       │   ├── pages/
+│       │   ├── lib/
+│       │   └── App.jsx
+│       └── package.json
+│
+├── README.md
+└── package.json
 ```
 
-## Features Implemented
+---
 
-1. Authentication
-- JWT signup/login
-- Password hashing using bcrypt
-- Protected routes in frontend
-- Google OAuth endpoint scaffold (`/api/auth/google`) for future integration
+# 🛠️ Tech Stack
 
-2. User Dashboard
-- Personalized summary
-- Conversation history grouped by date
-- KPI cards + reminders overview
+## Frontend
 
-3. Chat Enhancements
-- Streaming AI responses over SSE (`/api/chat/stream`)
-- Chat history persisted in MongoDB
-- Typing indicator
-- Message timestamps
-- Conversation rename/delete/create
+- React.js
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Recharts
 
-4. Mood Tracking
-- Daily check-ins with mood + intensity + note
-- Mood history API
-- Trend chart in UI
+## Backend
 
-5. UI/UX
-- Tailwind based SaaS UI
-- Dark mode toggle
-- Mobile responsive layout
-- Framer Motion message animation
+- Node.js
+- Express.js
+- MongoDB
+- JWT Authentication
+- Bcrypt
+- Zod Validation
 
-6. Notifications & Reminders
-- Daily reminder computation endpoint
-- Optional email reminder queue stub endpoint for provider integration
+## AI & Analytics
 
-7. AI Intelligence
-- Sentiment analysis (`sentiment` package)
-- Contextual prompt with memory summary
-- Fallback safe responses when AI key is missing
+- Groq API
+- Sentiment Analysis
+- Conversation Memory System
 
-8. Settings Page
-- Edit profile
-- Change password
-- Update reminder preferences
+## DevOps & Deployment
 
-9. Security & Performance
-- Helmet, CORS
-- Rate limits (global/auth/chat)
-- Input validation with Zod
-- Centralized error handling
+- Git & GitHub
+- Render
+- Vercel
+- Environment-based Configuration
 
-10. Deployment Ready
-- Env templates for frontend and backend
-- Clean modular architecture for Render/Vercel deployment
+---
 
-## Step-by-Step Integration
+# ⚙️ Environment Variables
 
-1. Install dependencies
+## Backend
+
+Create:
 
 ```bash
-cd Day_02
+apps/api/.env
+```
+
+```env
+PORT=4000
+
+MONGODB_URI=your_mongodb_uri
+
+JWT_SECRET=your_jwt_secret
+
+GROQ_API_KEY=your_groq_api_key
+```
+
+---
+
+## Frontend
+
+Create:
+
+```bash
+apps/web/.env
+```
+
+```env
+VITE_API_URL=http://localhost:4000/api
+```
+
+---
+
+# 🚀 Local Development
+
+## Install Dependencies
+
+```bash
 npm run setup:apps
 ```
 
-2. Configure backend env
-
-```bash
-copy apps\\api\\.env.example apps\\api\\.env
-```
-
-Set values for:
-- `MONGODB_URI`
-- `JWT_SECRET`
-- `GROQ_API_KEY` (optional but recommended)
-
-3. Configure frontend env
-
-```bash
-copy apps\\web\\.env.example apps\\web\\.env
-```
-
-4. Start backend
+## Start Backend
 
 ```bash
 npm run api:dev
 ```
 
-5. Start frontend (new terminal)
+Runs on:
+
+```text
+http://localhost:4000
+```
+
+## Start Frontend
 
 ```bash
 npm run web:dev
 ```
 
-6. Open app
-- Frontend: http://localhost:5173
-- Backend health: http://localhost:4000/api/health
+Runs on:
 
-## Deployment Notes
+```text
+http://localhost:5173
+```
 
-### Backend (Render)
-- Root directory: `Day_02/apps/api`
-- Build command: `npm install`
-- Start command: `npm run start`
-- Add env variables from `.env.example`
+---
 
-### Frontend (Vercel)
-- Root directory: `Day_02/apps/web`
-- Build command: `npm run build`
-- Output directory: `dist`
-- Set `VITE_API_URL` to deployed backend URL + `/api`
+# 🔗 API Endpoints
 
-## Optional Next Improvements
+## Authentication
 
-- Add refresh tokens + secure httpOnly cookie sessions
-- Add real Google OAuth (Passport/Clerk/Auth.js)
-- Add Redis caching for chat sessions
-- Add background scheduler for reminder delivery
-- Add test suite (Jest + Supertest + React Testing Library)
+```http
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/google
+```
+
+## Chat
+
+```http
+POST /api/chat
+GET  /api/chat/history
+GET  /api/chat/stream
+```
+
+## Mood Tracking
+
+```http
+POST /api/moods
+GET  /api/moods/history
+```
+
+## User
+
+```http
+GET  /api/user/profile
+PUT  /api/user/profile
+```
+
+---
+
+# 🔒 Security Measures
+
+- Helmet.js security headers
+- JWT authentication
+- Password hashing
+- Input validation
+- API rate limiting
+- Secure environment variables
+- Centralized error handling
+
+---
+
+# 📦 Deployment
+
+## Backend Deployment (Render)
+
+```text
+Root Directory:
+apps/api
+```
+
+Build Command:
+
+```bash
+npm install
+```
+
+Start Command:
+
+```bash
+npm run start
+```
+
+---
+
+## Frontend Deployment (Vercel)
+
+```text
+Root Directory:
+apps/web
+```
+
+Build Command:
+
+```bash
+npm run build
+```
+
+Output Directory:
+
+```text
+dist
+```
+
+Environment Variable:
+
+```env
+VITE_API_URL=<BACKEND_URL>/api
+```
+
+---
+
+# 📸 Screenshots
+
+Add screenshots here:
+
+```md
+![Dashboard](screenshots/dashboard.png)
+
+![Chat Interface](screenshots/chat.png)
+
+![Mood Tracking](screenshots/mood.png)
+```
+
+---
+
+# 🧪 Future Roadmap
+
+- Google OAuth Integration
+- Refresh Token Authentication
+- Redis Session Caching
+- Email Notifications
+- AI Crisis Detection
+- Voice-based Mental Health Assistant
+- Multi-language Support
+- Mobile Application
+
+---
+
+
+
+# 👨‍💻 Author
+
+**Ankit Kumar**
+
+B.Tech CSE (AI & ML)  
+ABES Engineering College, Ghaziabad
+
+- GitHub: https://github.com/yourusername
+- LinkedIn: https://linkedin.com/in/yourprofile
+
+---
+
+⭐ If you found this project useful, consider giving it a star.
