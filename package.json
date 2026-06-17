@@ -1,0 +1,24 @@
+{
+  "name": "day_02",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "DSA.js",
+  "scripts": {
+    "start": "node server.js",
+    "api:dev": "npm --prefix apps/api run dev",
+    "api:start": "npm --prefix apps/api run start",
+    "web:dev": "npm --prefix apps/web run dev",
+    "web:build": "npm --prefix apps/web run build",
+    "setup:apps": "npm --prefix apps/api install; npm --prefix apps/web install",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@google/genai": "^1.49.0",
+    "dotenv": "^17.4.1",
+    "express": "^4.21.2",
+    "groq-sdk": "^1.1.2"
+  }
+}

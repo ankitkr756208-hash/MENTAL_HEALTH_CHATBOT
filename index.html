@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare Support Chat</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">MH</div>
+                <div>
+                    <h2>MindCare</h2>
+                    <p>Private support chats</p>
+                </div>
+            </div>
+
+            <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar">
+                Collapse
+            </button>
+
+                <button class="new-chat" id="new-chat-btn" type="button">+ New Check-in</button>
+
+            <div class="sidebar-section-label">History</div>
+            <div id="chat-history-list" class="chat-history-list"></div>
+
+                <button class="sidebar-secondary-btn" id="clear-all-btn" type="button">Reset Conversations</button>
+
+            <div class="sidebar-note">
+                A calm space for everyday support. Chats stay on this device.
+            </div>
+        </aside>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="ai-info">
+                    <div class="status-dot"></div>
+                    <div>
+                        <h3>MindCare AI</h3>
+                        <p>I'm here to listen, support, and help you feel better 💙</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chat-box" class="chat-box">
+                <div class="message ai-message">Hi, I'm MindCare AI Your Personal Mental Health Chatbot. I'm here to listen, slow things down, and help you work through what's on your mind.</div>
+            </div>
+
+            <div id="typing-indicator" class="typing-indicator hidden">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="Share what's on your mind..." autocomplete="off" />
+                <button id="send-btn" title="Send">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-backdrop" data-modal-close></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+            <div class="modal-header">
+                <h3 id="edit-modal-title">Edit message</h3>
+                <button type="button" class="modal-close-btn" data-modal-close aria-label="Close edit modal">×</button>
+            </div>
+            <textarea id="edit-modal-text" class="modal-textarea" rows="5"></textarea>
+            <div class="modal-actions">
+                <button type="button" class="modal-secondary-btn" data-modal-close>Cancel</button>
+                <button type="button" class="modal-primary-btn" id="edit-modal-save">Save changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
