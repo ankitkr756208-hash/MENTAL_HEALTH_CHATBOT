@@ -303,13 +303,10 @@ VITE_API_URL=<BACKEND_URL>/api
 Add screenshots here:
 
 ```md
-![Dashboard](screenshots/dashboard.png)
+![Chat Interface](<img width="1920" height="1080" alt="Screenshot 2026-06-17 234646" src="https://github.com/user-attachments/assets/a9c05227-3e0b-4688-9a6f-558e373929f4" />
+)
 
-![Chat Interface](screenshots/chat.png)
-
-![Mood Tracking](screenshots/mood.png)
 ```
-
 ---
 
 # 🧪 Future Roadmap
@@ -334,8 +331,8 @@ Add screenshots here:
 B.Tech CSE (AI & ML)  
 ABES Engineering College, Ghaziabad
 
-- GitHub: https://github.com/yourusername
-- LinkedIn: https://linkedin.com/in/yourprofile
+- GitHub: https://github.com/ankitkr756208-hash
+- LinkedIn: https://www.linkedin.com/in/ankit-kumar-ba1886375?
 
 ---
 
