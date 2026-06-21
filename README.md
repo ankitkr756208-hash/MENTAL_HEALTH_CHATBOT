@@ -50,6 +50,59 @@ MindCare AI is a full-stack mental wellness platform designed to provide users w
 - SaaS-inspired UI design
 
 ---
+# 🌐 Live Demo
+
+Try MindCare AI live:
+
+🔗 https://mental-health-chatbot-9ray.onrender.com/
+
+Experience:
+
+* AI-powered mental health conversations
+* Mood tracking and wellness insights
+* Real-time chatbot interactions
+* Responsive and modern user interface
+
+---
+
+## 📦 Deployment
+
+### Backend (Render)
+
+Live URL:
+
+https://mental-health-chatbot-9ray.onrender.com/
+
+Root Directory:
+
+apps/api
+
+Build Command:
+
+npm install
+
+Start Command:
+
+npm run start
+
+### Frontend (Vercel)
+
+Root Directory:
+
+apps/web
+
+Build Command:
+
+npm run build
+
+Output Directory:
+
+dist
+
+Environment Variable:
+
+VITE_API_URL=https://mental-health-chatbot-9ray.onrender.com/api
+
 
 # 🏗️ System Architecture
 
